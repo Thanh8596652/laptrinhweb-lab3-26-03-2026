@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        /* Thanh menu */
+        .nav {
+            width: 400px;
+            margin: 20px auto;
+            border: 1px solid black;
+            padding: 5px;
+        }
+
+        .nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+        }
+
+        .nav a:hover {
+            color: blue;
+        }
+
+        /* Form */
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            border: 1px solid #000;
+            padding: 20px;
+        }
+
+        input {
+            width: 100%;
+            margin: 5px 0;
+            padding: 6px;
+        }
+
+        button {
+            background: #0d6efd;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+        }
+
+        .link-small {
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <div class="nav">
+        <a href="#">Home</a> |
+        <a href="login.html">Đăng nhập</a> |
+        <a href="register.html"><b>Đăng ký</b></a>
+    </div>
+
+    <!-- Form đăng ký -->
+    <div class="container">
+        <h3>Màn hình đăng ký</h3>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Mật khẩu">
+        <input type="password" id="repass" placeholder="Nhập lại mật khẩu">
+        <input type="email" id="email" placeholder="Email"><br><br>
+
+        <a href="login.html" class="link-small">Đã có tài khoản</a><br><br>
+
+        <button onclick="register()">Đăng ký</button>
+    </div>
+
+    <script>
+        function register() {
+            let username = document.getElementById("username").value.trim();
+            let password = document.getElementById("password").value;
+            let repass = document.getElementById("repass").value;
+            let email = document.getElementById("email").value.trim();
+
+            if (username == "" || password == "" || repass == "" || email == "") {
+                alert("Vui lòng nhập đầy đủ!");
+                return;
+            }
+
+            if (password !== repass) {
+                alert("Mật khẩu không khớp!");
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            let check = users.find(u => u.username === username);
+            if (check) {
+                alert("Username đã tồn tại!");
+                return;
+            }
+
+            users.push({ username, password, email });
+
+            localStorage.setItem("users", JSON.stringify(users));
+
+            alert("Đăng ký thành công!");
+            window.location = "list.html";
+        }
+    </script>
+
+</body>
+
+</html>

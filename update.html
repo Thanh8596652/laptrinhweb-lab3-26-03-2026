@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cập nhật</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        /* Thanh menu */
+        .nav {
+            width: 400px;
+            margin: 20px auto;
+            border: 1px solid black;
+            padding: 5px;
+        }
+
+        .nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+        }
+
+        .nav a:hover {
+            color: blue;
+        }
+
+        /* Form */
+        .container {
+            width: 320px;
+            margin: 50px auto;
+            border: 1px solid #000;
+            padding: 20px;
+        }
+
+        input {
+            width: 100%;
+            margin: 5px 0;
+            padding: 6px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+        }
+
+        .link-small {
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Thanh điều hướng -->
+    <div class="nav">
+        <a href="#">Home</a> |
+        <a href="login.html">Đăng nhập</a> |
+        <a href="register.html">Đăng ký</a>
+    </div>
+
+    <!-- Form cập nhật -->
+    <div class="container">
+        <h3>Màn hình cập nhật</h3>
+
+        <input type="text" id="username">
+        <input type="password" id="password">
+        <input type="password" id="repass">
+        <input type="email" id="email"><br><br>
+
+        <a href="list.html" class="link-small">Quay lại</a><br><br>
+
+        <button onclick="update()">Cập nhật</button>
+    </div>
+
+    <script>
+        let index = localStorage.getItem("editIndex");
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        // Load dữ liệu lên form
+        if (index !== null && users[index]) {
+            document.getElementById("username").value = users[index].username;
+            document.getElementById("password").value = users[index].password;
+            document.getElementById("repass").value = users[index].password;
+            document.getElementById("email").value = users[index].email;
+        }
+
+        function update() {
+            let username = document.getElementById("username").value.trim();
+            let password = document.getElementById("password").value;
+            let repass = document.getElementById("repass").value;
+            let email = document.getElementById("email").value.trim();
+
+            if (username == "" || password == "" || repass == "" || email == "") {
+                alert("Vui lòng nhập đầy đủ!");
+                return;
+            }
+
+            if (password !== repass) {
+                alert("Mật khẩu không khớp!");
+                return;
+            }
+
+            users[index] = { username, password, email };
+
+            localStorage.setItem("users", JSON.stringify(users));
+
+            alert("Cập nhật thành công!");
+            window.location = "list.html";
+        }
+    </script>
+
+</body>
+
+</html>

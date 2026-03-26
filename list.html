@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách user</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        /* Thanh menu */
+        .nav {
+            width: 400px;
+            margin: 20px auto;
+            border: 1px solid black;
+            padding: 5px;
+        }
+
+        .nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+        }
+
+        .nav a:hover {
+            color: blue;
+        }
+
+        /* Container */
+        .container {
+            width: 600px;
+            margin: 50px auto;
+            border: 1px solid #000;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        a.action {
+            margin: 0 5px;
+            cursor: pointer;
+            color: blue;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Thanh điều hướng -->
+    <div class="nav">
+        <a href="#">Home</a> |
+        <a href="login.html">Đăng nhập</a> |
+        <a href="register.html">Đăng ký</a>
+    </div>
+
+    <!-- Nội dung -->
+    <div class="container">
+        <h3>Danh sách user</h3>
+
+        <table id="userTable">
+            <tr>
+                <th>#</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Thao tác</th>
+            </tr>
+        </table>
+
+        <button onclick="logout()">Đăng xuất</button>
+    </div>
+
+    <script>
+        function loadUsers() {
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+            let table = document.getElementById("userTable");
+
+            table.innerHTML = `
+                <tr>
+                    <th>#</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Thao tác</th>
+                </tr>
+            `;
+
+            users.forEach((u, index) => {
+                let row = `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${u.username}</td>
+                        <td>${u.email}</td>
+                        <td>
+                            <a class="action" onclick="edit(${index})">Edit</a>
+                            <a class="action" onclick="view(${index})">View</a>
+                            <a class="action" onclick="del(${index})">Delete</a>
+                        </td>
+                    </tr>
+                `;
+                table.innerHTML += row;
+            });
+        }
+
+        function del(index) {
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+            users.splice(index, 1);
+            localStorage.setItem("users", JSON.stringify(users));
+            loadUsers();
+        }
+
+        function edit(index) {
+            localStorage.setItem("editIndex", index);
+            window.location = "update.html";
+        }
+
+        function view(index) {
+            localStorage.setItem("viewIndex", index);
+            window.location = "view.html";
+        }
+
+        function logout() {
+            window.location = "login.html";
+        }
+
+        // Load khi mở trang
+        loadUsers();
+    </script>
+
+</body>
+
+</html>
